@@ -72,12 +72,10 @@
   z-index: 5;
 }
 
-.app-header::before {
-  content: '🎮';
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 1rem;
+.game-icon {
+  font-size: 3.5rem;
   animation: float 3s ease-in-out infinite;
+  margin-bottom: 1rem;
 }
 
 @keyframes float {
@@ -86,7 +84,7 @@
 }
 
 .app-header h1 {
-  margin: 0;
+  margin: 0 0 0.5rem 0;
   font-size: 3rem;
   background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
   -webkit-background-clip: text;
@@ -94,14 +92,54 @@
   background-clip: text;
   font-weight: 800;
   letter-spacing: 2px;
-  text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
 }
 
 .app-header p {
-  margin: 0.5rem 0 0;
+  margin: 0.5rem 0 1.5rem 0;
   color: var(--color-text-light);
   font-size: 1.1rem;
   font-weight: 500;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2);
+  border: 2px solid var(--color-border);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 105, 180, 0.3);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
 .app-main {

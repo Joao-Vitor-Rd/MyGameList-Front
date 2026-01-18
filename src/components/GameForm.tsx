@@ -16,6 +16,7 @@ export function GameForm({ onSubmit, isLoading = false, initialData }: GameFormP
     star_rating: 5,
     finished: false,
   });
+  const [hoveredStar, setHoveredStar] = useState<number | null>(null);
 
   // Preenche o formulário quando initialData muda
   useEffect(() => {
@@ -108,19 +109,25 @@ export function GameForm({ onSubmit, isLoading = false, initialData }: GameFormP
         />
       </div>
 
-      <div className="form-group">
-        <label htmlFor="star_rating">Estrelas</label>
-        <input
-          type="number"
-          id="star_rating"
-          name="star_rating"
-          min="0"
-          max="5"
-          step="0.5"
-          value={formData.star_rating ?? 0}
-          onChange={handleChange}
-          placeholder="Rating (0-5)"
-        />
+      <div className="form-group star-rating-group">
+        <label htmlFor="star_rating">Avaliação</label>
+        <div className="star-rating-input">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <button
+              key={star}
+              type="button"
+              className={`star-button ${
+                star <= (hoveredStar ?? formData.star_rating) ? 'filled' : ''
+              }`}
+              onMouseEnter={() => setHoveredStar(star)}
+              onMouseLeave={() => setHoveredStar(null)}
+              onClick={() => setFormData((prev) => ({ ...prev, star_rating: star }))}
+            >
+              ⭐
+            </button>
+          ))}
+          <span className="rating-display">{formData.star_rating}/5</span>
+        </div>
       </div>
 
       <div className="form-group checkbox">

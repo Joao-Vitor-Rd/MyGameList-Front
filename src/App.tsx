@@ -89,6 +89,7 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>Game Collection</h1>
+        <p>Organize sua coleção de jogos favoritos</p>
       </header>
 
       {apiError && (

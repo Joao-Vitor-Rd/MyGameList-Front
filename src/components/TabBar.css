@@ -1,0 +1,32 @@
+.tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #444;
+  margin-bottom: 2rem;
+  background-color: rgba(26, 26, 26, 0.5);
+}
+
+.tab-button {
+  padding: 1rem 2rem;
+  background: transparent;
+  border: none;
+  border-bottom: 4px solid transparent;
+  color: #999;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tab-button:hover {
+  color: #ddd;
+  background-color: rgba(100, 108, 255, 0.05);
+}
+
+.tab-button.active {
+  color: #646cff;
+  border-bottom-color: #646cff;
+  background-color: rgba(100, 108, 255, 0.08);
+}
